@@ -1,6 +1,6 @@
 # Lesson 5 — Terraform: S3 backend, VPC, ECR
 
-Terraform-конфігурація для AWS (`us-west-2`), яка створює:
+Terraform-конфігурація для AWS (`eu-north-1`), яка створює:
 
 1. **S3 + DynamoDB** — віддалене зберігання стейту з версіюванням і блокуванням.
 2. **VPC** — 3 публічні та 3 приватні підмережі, Internet Gateway, NAT Gateway, таблиці маршрутів.
@@ -109,7 +109,7 @@ mv backend.tf.disabled backend.tf
 Мережева інфраструктура.
 
 - VPC `10.0.0.0/16` з увімкненими DNS hostnames.
-- 3 публічні підмережі (`10.0.1-3.0/24`) у `us-west-2a/b/c`, автопризначення публічних IP.
+- 3 публічні підмережі (`10.0.1-3.0/24`) у `eu-north-1a/b/c`, автопризначення публічних IP.
 - 3 приватні підмережі (`10.0.4-6.0/24`) у тих самих AZ.
 - Internet Gateway — вихід в інтернет для публічних підмереж.
 - NAT Gateway з Elastic IP у першій публічній підмережі — вихідний доступ в інтернет для приватних підмереж
@@ -135,7 +135,7 @@ mv backend.tf.disabled backend.tf
 
 ```bash
 REPO=$(terraform output -raw ecr_repository_url)
-aws ecr get-login-password --region us-west-2 | docker login --username AWS --password-stdin "${REPO%%/*}"
+aws ecr get-login-password --region eu-north-1 | docker login --username AWS --password-stdin "${REPO%%/*}"
 docker tag my-app:latest "$REPO:latest"
 docker push "$REPO:latest"
 ```
